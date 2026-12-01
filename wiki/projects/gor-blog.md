@@ -4,7 +4,7 @@ title: "gor-blog"
 product: finfluencer-trade
 project: gor-blog
 created: 2026-04-06
-updated: 2026-11-12
+updated: 2026-12-01
 tags: [blog, mkdocs, content, finfluencer, research, articles, newsletter, convertkit]
 ---
 
@@ -85,7 +85,7 @@ Every blog post in `docs/blog/posts/` must include the CTAs codified in [[concep
 
 ## Current status
 
-**Factory `AGENTS.md` switch & directory cards (2026-11-12):** Switched to [`AGENTS.md`](file:///Users/andreskull/gor-blog/AGENTS.md) (`Agent branch: development`; `build.js` hardened so local failed builds exit non-zero instead of reusing stale `site/`). Directory updates on `development`: **In the Money with Amber Kanwar** (`in-the-money-with-amber-kanwar`, live on `main` 2026-11-02), **Market Hang** (`data-key="market-hang"` → `/show/market-hang` on `development`), and **Schwab Network** (card on `development` without `data-key` until a show page exists).
+**Factory `AGENTS.md` switch & directory cards (2026-11-12):** Switched to [`AGENTS.md`](file:///Users/andreskull/gor-blog/AGENTS.md) (`Agent branch: development`; `build.js` hardened so local failed builds exit non-zero instead of reusing stale `site/`). Directory updates on `development`: **In the Money with Amber Kanwar** (`in-the-money-with-amber-kanwar`, live on `main` 2026-11-02), **Market Hang** (`data-key="market-hang"` → `/show/market-hang` on `development`), **Schwab Network** (card on `development` without `data-key` until a show page exists), and **Closing Bell** (`data-key="closing-bell"` → `/show/closing-bell`, commit `3564436`).
 
 **Sector Alpha research series published (2026-09-15 / 2026-09-16)**: Three research and methodology articles shipped: *Introducing Sector Alpha & Sector Leaderboards* (2026-09-15), *Do Financial Shows Pick Winning Stocks or Winning Sectors?* (2026-09-15, auditing 37,000+ public recommendations), and *Why 6 Months is Our Starting Holding Period* (2026-09-16). Embedded high-res visual assets and companion newsletter draft `emails/newsletters/2026-09-sector-alpha-launch.md`.
 
