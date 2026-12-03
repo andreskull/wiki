@@ -4,7 +4,7 @@ title: "Finfluencers.trade GTM / growth hub"
 product: finfluencer-trade
 project: null
 created: 2026-09-18
-updated: 2026-10-20
+updated: 2026-12-03
 tags: [gtm, growth, marketing, ads, outreach, newsletter]
 ---
 
@@ -12,7 +12,7 @@ tags: [gtm, growth, marketing, ads, outreach, newsletter]
 
 **Living source of truth** for go-to-market and growth. Start here for priorities and where channel docs live.
 
-Last reviewed: **2026-10-13** (Europe/Tallinn).
+Last reviewed: **2026-12-03** (Europe/Tallinn).
 
 ## How to use this page
 
@@ -83,8 +83,8 @@ Order is the working queue. No timeline phases.
 2. Onboarding skip — reduce high skip rate (Clarity)
 3. LinkedIn Affiliation backfill — regulated-employer gate
 4. Customer-list → Google + Reddit audiences (recurring; other networks later after analysis)
-5. Engaged-user nurture — segment first (longer/return visits), then emails
-6. Meta Pixel + Meta ads setup
+5. ~~Engaged-user nurture~~ — Andres dropped it on 2026-12-03. The launch email already goes to every existing user.
+6. Meta ads setup — the pixel is installed ([[concepts/meta-pixel]]). An ad account, a budget, and any spend still need Andres's OK.
 7. LinkedIn regular posting — finfluencer / accountability thought leadership
 8. ~~Rebuild F5Bot automation~~ — done 2026-10-13. Replaced by Olli's hourly flow in `gor-blog/_internal/f5bot/`.
 9. X monitoring decision — stays in Overheard firehose for now; revisit source/manual later
@@ -130,7 +130,7 @@ Not part of the numbered GTM queue. Overheard scores digests → RESEARCH+ENGAGE
 | Google Ads | Tracker pixels + `gor_dagster` creative archive; morning-review skill | Review regularly; refresh creatives when strength drops |
 | Reddit Ads | Tracker pixel | As needed |
 | PeerPush | PeerPush campaign | Renewed / live — monitor |
-| Meta Ads | To stand up; needs Pixel | After Pixel + creative |
+| Meta Ads | Pixel installed ([[concepts/meta-pixel]]); no ad account yet | Spend waits on Andres's account and budget |
 | Reddit organic | F5Bot alerts → Olli drafts `engage` / `both` → human reply | Hourly while the Mac is awake |
 | LinkedIn organic + outreach | Personal LinkedIn; Notion; `gor_dagster` pipeline | Pipeline + human send; regular posts |
 | X / Twitter | Manual today | Decide monitor later |
@@ -143,6 +143,7 @@ Not part of the numbered GTM queue. Overheard scores digests → RESEARCH+ENGAGE
 - [[products/finfluencer-trade]]
 - [[concepts/google-ads-conversion-tracking]]
 - [[concepts/google-ads-creative-assets]]
+- [[concepts/meta-pixel]]
 - [[concepts/reddit-ads-conversion-tracking]]
 - [[concepts/linkedin-outreach]]
 - [[concepts/session-replay-analytics]]

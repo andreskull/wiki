@@ -4,8 +4,8 @@ title: "finfluencer-tracker"
 product: finfluencer-trade
 project: finfluencer-tracker
 created: 2026-04-06
-updated: 2026-11-24
-tags: [shows-leaderboard-counts, search-console, backtest-signup-source, under-the-radar, prediction-scores, signals, feeds, leaderboard-add-to-feed, feed-email, rum, web-vitals, mobile, finfluencer, auth, landing, vercel, supabase, react, conversion, seo, linkedin, stripe, entitlement, charts, compare, export, outreach, reddit-ads, navigation, clarity, session-replay, feedback, roadmap, lcp, performance, ga4, bigquery, analytics, google-ads, ticker, lookup, onboarding, holding-period, sector-alpha, sector-leaderboard, supabase-migrations, ledger-baseline]
+updated: 2026-12-03
+tags: [meta-pixel, shows-leaderboard-counts, search-console, backtest-signup-source, under-the-radar, prediction-scores, signals, feeds, leaderboard-add-to-feed, feed-email, rum, web-vitals, mobile, finfluencer, auth, landing, vercel, supabase, react, conversion, seo, linkedin, stripe, entitlement, charts, compare, export, outreach, reddit-ads, navigation, clarity, session-replay, feedback, roadmap, lcp, performance, ga4, bigquery, analytics, google-ads, ticker, lookup, onboarding, holding-period, sector-alpha, sector-leaderboard, supabase-migrations, ledger-baseline]
 ---
 
 # finfluencer-tracker
@@ -20,7 +20,9 @@ Part of [[products/finfluencer-trade]]. Vite/React SPA on Vercel — auth, Strip
 
 Vite + React + TypeScript SPA on **Vercel**: auth, Stripe billing, logged-in product (signals, leaderboard, instruments, onboarding), and **marketing landing** routes in the same deploy. Browser talks to **Supabase** (Auth, Postgres, Edge Functions); pipeline analytics originate in **BigQuery** ([[projects/gor_dagster]]) and reach the app via Supabase sync (see [data-layer](file:///Users/andreskull/finfluencer-tracker/docs/architecture/data-layer.md)).
 
-## Current status (2026-11-24)
+## Current status (2026-12-03)
+
+**Meta pixel wrapped 2026-12-03** (`30fe757`): `CompleteRegistration` on `https://finfluencers.trade`, the same advertising gate as the X and Reddit pixels, pixel `1560676719158810`, no Conversions API, and no ad account or spend. A preview host does not load it. The 2026-12-03 check did not observe `CompleteRegistration`, and Meta Events Manager was not opened. See [[concepts/meta-pixel]] and [meta-pixel.md](file:///Users/andreskull/finfluencer-tracker/docs/architecture/features/meta-pixel.md).
 
 **Shows and finfluencer leaderboard completed-picks horizon counts and floors (`shows-leaderboard-counts`) wrapped 2026-11-21 (`1bcfb60`, `8619983`, `3905463`, `ea370e4`, `d574a5a`, `181948a`; promoted to production 2026-11-24 in PR `#148` `65fe4af`)**: `/shows` and the landing `ShowsTeaserSection` (`fetchShowLeaderboard` and `fetchShowLeaderboardFromShell`) now filter and display completed picks at the selected holding period from `show_combined_performance_public.signal_count` using `MIN_COMPLETED_SHOW_PICKS = 100` in dependency-free `src/config/showLeaderboard.ts` (keeping `showLeaderboardFromShell.ts` free of runtime imports from `useShowLeaderboard.ts` so closed `vi.mock` test factories stay intact, and retaining masked single-paid-panelist shows with `ann_alpha: null` when `perf.signal_count >= 100`), removing small-sample horizon rows like *Closing Bell* at `6M` (`80` picks vs `472` all-time) and *Schwab Network* at `1W` (`11` picks vs `314` all-time). On `/leaderboard`, `fetchLeaderboardData` now enforces `MIN_COMPLETED_LEADERBOARD_PICKS = IR_MIN_PICKS = 20` on `finfluencer_combined_performance[_public].signal_count`, excluding finfluencers below `20` completed picks at the selected horizon (such as *Ivana Delevska* `14` and *John Stephenson* `8` at `6M` with `—` Information Ratio). Inline shell prefetch URLs (`buildShowsRequests`, `buildLeaderboardRequests`, `routeBootstrap.ts`) remain unchanged (`2,998 / 3,072` bytes). See [[concepts/information-ratio]] and [shows-leaderboard-counts.md](file:///Users/andreskull/finfluencer-tracker/docs/architecture/features/shows-leaderboard-counts.md).
 
@@ -149,6 +151,7 @@ In-repo: **[WIKI.md](file:///Users/andreskull/finfluencer-tracker/WIKI.md)** and
 | [README](file:///Users/andreskull/finfluencer-tracker/docs/architecture/README.md) | Index |
 | [system-overview](file:///Users/andreskull/finfluencer-tracker/docs/architecture/system-overview.md) | Stack, Vercel, routing |
 | [data-layer](file:///Users/andreskull/finfluencer-tracker/docs/architecture/data-layer.md) | Supabase prod/dev, BQ → app path, entitlement SSOT summary |
+| [meta-pixel](file:///Users/andreskull/finfluencer-tracker/docs/architecture/features/meta-pixel.md) | Meta pixel, advertising consent gate, `CompleteRegistration`, no Conversions API (**2026-12-03**) |
 | [shows-leaderboard-counts](file:///Users/andreskull/finfluencer-tracker/docs/architecture/features/shows-leaderboard-counts.md) | `/shows`, landing teaser, and `/leaderboard` filter and display completed picks at the selected holding period (`100+` shows, `20+` finfluencers) (**2026-11-21**) |
 | [search-console-pull](file:///Users/andreskull/finfluencer-tracker/docs/architecture/features/search-console-pull.md) | Weekly Search Console pull (`marketing/growth-loop/search-console/latest.json`), Monday 01:00 UTC (**2026-11-20**) |
 | [backtest-signup-source](file:///Users/andreskull/finfluencer-tracker/docs/architecture/features/backtest-signup-source.md) | Guest `/backtest` explainer keeps that page as the GA4 `sign_up` source across magic link & OAuth (**2026-11-19**) |
@@ -199,6 +202,7 @@ Cross-subdomain auth: [auth-sharing-landing-app.md](file:///Users/andreskull/fin
 
 | Date | Feature | Permanent doc |
 |------|---------|---------------|
+| 2026-12-03 | Meta pixel (`CompleteRegistration` on the production host, no Conversions API) | [meta-pixel.md](file:///Users/andreskull/finfluencer-tracker/docs/architecture/features/meta-pixel.md) |
 | 2026-11-21 | Shows and finfluencer leaderboard completed-picks horizon counts and floors (`100+` shows, `20+` finfluencers) | [shows-leaderboard-counts.md](file:///Users/andreskull/finfluencer-tracker/docs/architecture/features/shows-leaderboard-counts.md) |
 | 2026-11-20 | Search Console pull (`pull-search-console.mjs`) | [search-console-pull.md](file:///Users/andreskull/finfluencer-tracker/docs/architecture/features/search-console-pull.md) |
 | 2026-11-19 | Backtest sign-up source (`signup_source` on the guest explainer funnel) | [backtest-signup-source.md](file:///Users/andreskull/finfluencer-tracker/docs/architecture/features/backtest-signup-source.md) |
@@ -250,6 +254,7 @@ Cross-subdomain auth: [auth-sharing-landing-app.md](file:///Users/andreskull/fin
 
 | Date | Decision | Rationale |
 |------|----------|-----------|
+| 2026-12-03 | Meta pixel uses the existing advertising gate, sends `CompleteRegistration` with no match keys, and has no Conversions API | A second host or consent rule would drift from X and Reddit. Email or an account id would be a privacy change. A server event waits on a token that stays out of git |
 | 2026-11-23 | Showcase snapshot refresh splits S&P 500 validation into $\le 2\%$ relative history drift on prior `asOf` and $\le 20\%$ relative index move over the new period (replacing flat 5 pp cumulative cap) | At +236.7% cumulative return from `2017-10-31` (3.37x base), 5 pp was only a 1.48% weekly index move and refused the authentic Nov 13–20, 2026 -8.56% selloff (-28.80 pp); splitting history drift from new-period move keeps tight corruption detection while allowing real volatility |
 | 2026-11-21 | Filter `/shows` (`>= 100` via dependency-free `src/config/showLeaderboard.ts`) and `/leaderboard` (`>= IR_MIN_PICKS = 20`) in JS join loops on unmasked horizon `signal_count`; leave inline bootstrap URLs unchanged | Prevents incomplete horizon samples from showing all-time counts or missing `IR` dashes while keeping `showLeaderboardFromShell.ts` free of runtime imports from `useShowLeaderboard.ts` (avoiding closed `vi.mock` failures), preserving masked `ann_alpha: null` show rows, and keeping `routeBootstrap.ts` under 3,072 bytes (`2,998` bytes) |
 | 2026-11-19 | A sign-up that starts on `/backtest` sends `signup_source` and `page_location` to the explainer across magic link (`ml_ssrc`) and OAuth | Mail clients open magic links in a new browser where session landing would otherwise be `/auth/callback`; the 28-day record passes through to `feed_created` and `backtest_run`, while `BACKTEST_ROLLOUT` stays `internal` |
@@ -427,6 +432,7 @@ Vault indexes **WIKI.md** and all of **`docs/`** except **`docs/features/`**. Ru
 - [[decisions/field-authoritative-cwv-2026-09]]
 - [[concepts/feedback-roadmap]]
 - [[concepts/session-replay-analytics]]
+- [[concepts/meta-pixel]]
 - [[concepts/reddit-ads-conversion-tracking]]
 - [[concepts/google-ads-conversion-tracking]]
 - [[concepts/google-ads-creative-assets]]

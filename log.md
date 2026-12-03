@@ -640,3 +640,9 @@ Synced `botastico-portal` (`c3be4d1` wrapup on `development`, features promoted 
 
 Closing Bell wrapped. Permanent doc `docs/architecture/features/closing-bell-ingestion.md`. 18th `podcast_rss` source. Pattern 1. 2,500/2,500 downloaded on 2026-11-13. Directory `closing-bell` links to `/show/closing-bell`. America's Deficit Reckoning did not repeat Fast Money's Daniel Ivascyn / TLT. No dedupe follow-up. The 60-minute ingest target was missed on the second weekday. Temp `docs/features/closing-bell-ingestion/` is removed in the gor_dagster wrap-up commit. Updated [[projects/gor_dagster]], [[projects/gor-blog]], [[products/finfluencer-trade]], [[overview]], [[index]], and [[concepts/onboarding-new-podcast-source]].
 
+## [2026-12-03] sync | finfluencer-tracker
+
+Synced `finfluencer-tracker` `development` (`30fe757`) from [WIKI.md](file:///Users/andreskull/finfluencer-tracker/WIKI.md) and [meta-pixel.md](file:///Users/andreskull/finfluencer-tracker/docs/architecture/features/meta-pixel.md) into [[projects/finfluencer-tracker]], [[concepts/meta-pixel]], [[products/finfluencer-trade]], [[synthesis/gtm-growth]], [[wiki/overview]], and [[index]]:
+- **Meta pixel wrapped 2026-12-03:** `CompleteRegistration` on `https://finfluencers.trade`, pixel `1560676719158810`, same advertising gate as Reddit and X, no Conversions API, no ad account or spend. A preview host does not load the pixel. The check did not observe `CompleteRegistration`, and Meta Events Manager was not opened. The temporary feature folder is gone.
+- **GTM queue:** engaged-user nurture is dropped (Andres, 2026-12-03). Meta ads still need an account, a budget, and Andres's OK before any spend.
+
