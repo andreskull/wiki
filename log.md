@@ -646,3 +646,9 @@ Synced `finfluencer-tracker` `development` (`30fe757`) from [WIKI.md](file:///Us
 - **Meta pixel wrapped 2026-12-03:** `CompleteRegistration` on `https://finfluencers.trade`, pixel `1560676719158810`, same advertising gate as Reddit and X, no Conversions API, no ad account or spend. A preview host does not load the pixel. The check did not observe `CompleteRegistration`, and Meta Events Manager was not opened. The temporary feature folder is gone.
 - **GTM queue:** engaged-user nurture is dropped (Andres, 2026-12-03). Meta ads still need an account, a budget, and Andres's OK before any spend.
 
+## [2026-12-04] sync | ai-factory
+
+Synced `ai-factory` `main` (`9c827b1`) from [WIKI.md](file:///Users/andreskull/ai-factory/WIKI.md), [models.json](file:///Users/andreskull/ai-factory/config/models.json), [decisions.md](file:///Users/andreskull/ai-factory/docs/decisions.md), [user-guide.md](file:///Users/andreskull/ai-factory/docs/user-guide.md), and [AGENTS.md](file:///Users/andreskull/ai-factory/AGENTS.md) into [[projects/ai-factory]], [[concepts/spec-driven-development]], [[wiki/overview]], and [[index]]:
+- **Antigravity `1.5.23` model roster:** Verified and added `gemini-4-neon` (`strong`, `gemini-4-neon-medium`) ahead of `gemini-4-carbon` and `gemini-pro-orchestrator-neon` (`standard`, `no_review: true`) ahead of `gemini-pro-orchestrator`, retired Antigravity `gemini-4-argon` (kept on `cursor`) and `gpt-oss-120b`, and fixed `test_phase.py` exact first-line launcher report matching + `no_review`/`author_only` filtering (`252` unit tests OK).
+- **Permission-friendly commands & launcher `--log`:** Added `--log <file>` to `scripts/launch_agent.py`, marked factory CLI scripts executable (`chmod +x`), added `## Permission-friendly commands` to `AGENTS.md` (canonical workspace-root commands without chaining, redirections, or `-C`/virtualenv wrappers), and documented Antigravity Global Permissions cleanup in `docs/user-guide.md`.
+

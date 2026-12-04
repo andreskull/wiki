@@ -2,12 +2,12 @@
 type: overview
 title: "Wiki Overview"
 created: 2026-04-06
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Wiki Overview
 
-Three products, one methodology, one wiki. Updated: 2026-12-03.
+Three products, one methodology, one wiki. Updated: 2026-12-04.
 
 ## Products
 
@@ -19,7 +19,7 @@ Three products, one methodology, one wiki. Updated: 2026-12-03.
 
 ## Methodology
 
-**[[projects/ai-factory]]** — Lean, multi-model development workflow across Claude Code, Cursor, and Antigravity (replaced [[projects/spec-driven-ai-coding]] and `~/.ai_global` on **2026-11-12**, Phases 0–5 complete; self-switched via `REPO.md` on **2026-11-13**; **Antigravity Gemini 4 Hydrogen & Orchestrator modes** wrapped **2026-11-17**, [`antigravity-gemini4-models.md`](file:///Users/andreskull/ai-factory/docs/architecture/features/antigravity-gemini4-models.md)). Provides shared `AGENTS.md`, ten `/` skills (plus composer-safe `<skill>:` prefixes), cross-vendor clean-context `critic` and `reviewer` routing (supporting `"author_only": true` for Fable 5.2 / Orchestrator (Argon) / GPT-OSS, `"no_review": true` for *Orchestrator (Carbon)*, and effort-suffix resolution), `install.py` / `doctor.py` (`gemini-4-hydrogen-medium` probe), and deterministic git/staging helpers across all seven switched repos (`gor_dagster`, `finfluencer-tracker`, `gor-blog`, `botastico-portal`, `botastico-api`, `wiki`, and `ai-factory`).
+**[[projects/ai-factory]]** — Lean, multi-model development workflow across Claude Code, Cursor, and Antigravity (replaced [[projects/spec-driven-ai-coding]] and `~/.ai_global` on **2026-11-12**, Phases 0–5 complete; self-switched via `REPO.md` on **2026-11-13**; **Antigravity Gemini 4 & Orchestrator modes** wrapped **2026-11-17**, [`antigravity-gemini4-models.md`](file:///Users/andreskull/ai-factory/docs/architecture/features/antigravity-gemini4-models.md); **Antigravity `1.5.23` models & permission-friendly commands** **2026-12-04**, `9c827b1`). Provides shared `AGENTS.md` (with `Permission-friendly commands` rules so prefix allowlists reuse cleanly), ten `/` skills (plus composer-safe `<skill>:` prefixes), cross-vendor clean-context `critic` and `reviewer` routing (supporting `"author_only": true` for Fable 5.2 / Orchestrator (Argon), `"no_review": true` for *Orchestrator (Neon)* / *Orchestrator (Carbon)*, effort-suffix resolution, and `launch_agent.py --log`), `install.py` / `doctor.py` (`gemini-4-hydrogen-medium` probe), and deterministic git/staging helpers across all seven switched repos (`gor_dagster`, `finfluencer-tracker`, `gor-blog`, `botastico-portal`, `botastico-api`, `wiki`, and `ai-factory`).
 
 ## Active development
 
