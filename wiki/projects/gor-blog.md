@@ -4,7 +4,7 @@ title: "gor-blog"
 product: finfluencer-trade
 project: gor-blog
 created: 2026-04-06
-updated: 2026-12-01
+updated: 2026-12-06
 tags: [blog, mkdocs, content, finfluencer, research, articles, newsletter, convertkit]
 ---
 
@@ -84,6 +84,8 @@ New articles about finfluencers or the platform are written directly as posts in
 Every blog post in `docs/blog/posts/` must include the CTAs codified in [[concepts/blog-post-cta-pattern]] before publishing — above-the-fold module, inline mid-article module, expanded end-of-post block (newsletter + product CTA), and internal product links throughout the body. The pattern was established 2026-05-05 after the Cramer launch revealed 92% article-to-product abandonment uniform across acquisition channels (GA4 Funnel exploration, May 4 2026). See `research/cramer/promotion/cramer-study-launch-campaign.md` § *Day 1 learnings + plan revision* for the source data.
 
 ## Current status
+
+**Leaderboard portfolio alpha copy & snapshot updates (2026-12-03, `development`):** Commits `8fa2154` and `4ad9207` on `development` (`npm test && npm run build` exit `0`) updated 7 live guide posts under `docs/blog/posts/` to portfolio alpha / `pp` / average pick edge copy and date-stamped 3 snapshot posts (SSRN posts unchanged); awaiting owner promotion to `main`. See [leaderboard-portfolio-alpha.md](file:///Users/andreskull/finfluencer-tracker/docs/architecture/features/leaderboard-portfolio-alpha.md).
 
 **Factory `AGENTS.md` switch & directory cards (2026-11-12):** Switched to [`AGENTS.md`](file:///Users/andreskull/gor-blog/AGENTS.md) (`Agent branch: development`; `build.js` hardened so local failed builds exit non-zero instead of reusing stale `site/`). Directory updates on `development`: **In the Money with Amber Kanwar** (`in-the-money-with-amber-kanwar`, live on `main` 2026-11-02), **Market Hang** (`data-key="market-hang"` → `/show/market-hang` on `development`), **Schwab Network** (card on `development` without `data-key` until a show page exists), and **Closing Bell** (`data-key="closing-bell"` → `/show/closing-bell`, commit `3564436`).
 
