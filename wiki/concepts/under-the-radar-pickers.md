@@ -4,7 +4,7 @@ title: "Under-the-radar pickers"
 product: finfluencer-trade
 project: finfluencer-tracker
 created: 2026-11-19
-updated: 2026-11-19
+updated: 2026-12-06
 tags: [leaderboard, ranking, alpha, supabase, sync, gor_dagster]
 ---
 
@@ -27,6 +27,10 @@ Guests read `finfluencer_under_radar_ranking_public`: rank 1 and any free-tier r
 The page is `/leaderboard/under-the-radar`. A qualifying profile shows `#{rank} Under-the-radar picker`, linking to that row. `/methodology#under-the-radar-pickers` states the rules. The thresholds in the copy are the same constants as the SQL.
 
 Live on `finfluencers.trade` since 2026-10-13. Wrapped 2026-11-19.
+
+## Portfolio alpha update (2026-12-03)
+
+`leaderboard-portfolio-alpha` ([leaderboard-portfolio-alpha.md](file:///Users/andreskull/finfluencer-tracker/docs/architecture/features/leaderboard-portfolio-alpha.md), wrapped **2026-12-03**; migrations `20261126120000`–`20261203120000`) retired the per-pick `mat_finfluencer_under_radar_ranking` table/columns in favor of `mat_finfluencer_under_radar_portfolio` / `finfluencer_under_radar_portfolio_public`, using the daily equal-weight portfolio alpha measure (`3M`/`6M`/`1Y`, `avg_pick_edge` and exact benchmarked `avg_selection_edge`/`avg_allocation_edge`, `pf_information_ratio`) and evidence thresholds (`>= 20` stocks, `>= 50%` invested, `U <= 7.5 pp`). `1W`/`1M` and filtered slices omit alpha/return/IR.
 
 ## 30-day read (13 Oct–11 Nov 2026)
 
