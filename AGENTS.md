@@ -236,6 +236,7 @@ That sync reads the new `docs/architecture/features/` file and `WIKI.md` and upd
 
 - Agent branch: `main`
 - Remote: `origin`
+- Push command (repo-scoped so `main` is never allowlisted globally): `git -C /Users/andreskull/wiki push origin main`
 - Wiki sync, ingest, synthesis and lint sessions commit on `main` (`docs(wiki): ...`) and may push `main` to `origin`.
 
 ---
