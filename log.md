@@ -696,3 +696,8 @@ Synced `rattaproff` `feat/woo-sync-comparison-and-draft-indexing` (`ecbbf0b`) fr
 
 - Synced `finfluencer-tracker` `landing-feeds-backtest-update` (wrapped & live `2026-12-07`, `d71ca1d` / `ac18420`, migration `20261207120000_landing_backtest_showcase.sql`), `gor_dagster` `mat_landing_backtest_showcase` sync (`68e21953`, live on `main`), and `gor-blog` portfolio-alpha promotion to `main` (`ad86147`, `2026-12-07`).
 - Updated `wiki/projects/finfluencer-tracker.md`, `wiki/projects/gor_dagster.md`, `wiki/projects/gor-blog.md`, `wiki/products/finfluencer-trade.md`, `wiki/overview.md`, and `index.md`.
+
+## [2026-12-08] sync | rattaproff
+
+- Synced PR `#18` (`eb51670` merged to `main`, live-verified across 2 zero-error production runs on `rattaproff-robot-vm` with `ENABLE_SUPPLIER_IMAGE_REFRESH=true`: `1,101` 2x-margin products, `19,950` -> `732` Woo updates, `12 + 2 = 14` refreshed SKUs, `40,326` sheet rows) and follow-up `d6d8287` (`feat/woo-sync-comparison-and-draft-indexing`, awaiting merge & VM redeploy) fixing `get_product_image_presence` filtering of `wid`-bearing empty-`image_json` rows + primary cache backfill (`379 passed, 2 deselected`, `--cap 5` dry run `would_retry_pending=86`) from [wheel-margin-and-image-refresh.md](file:///Users/andreskull/rattaproff/docs/architecture/features/wheel-margin-and-image-refresh.md).
+- Updated `wiki/projects/rattaproff.md`, `wiki/products/rattaproff.md`, `wiki/overview.md`, and `index.md`.
