@@ -4,7 +4,7 @@ title: "gor-blog"
 product: finfluencer-trade
 project: gor-blog
 created: 2026-04-06
-updated: 2026-12-06
+updated: 2026-12-08
 tags: [blog, mkdocs, content, finfluencer, research, articles, newsletter, convertkit]
 ---
 
@@ -85,7 +85,7 @@ Every blog post in `docs/blog/posts/` must include the CTAs codified in [[concep
 
 ## Current status
 
-**Leaderboard portfolio alpha copy & snapshot updates (2026-12-03, `development`):** Commits `8fa2154` and `4ad9207` on `development` (`npm test && npm run build` exit `0`) updated 7 live guide posts under `docs/blog/posts/` to portfolio alpha / `pp` / average pick edge copy and date-stamped 3 snapshot posts (SSRN posts unchanged); awaiting owner promotion to `main`. See [leaderboard-portfolio-alpha.md](file:///Users/andreskull/finfluencer-tracker/docs/architecture/features/leaderboard-portfolio-alpha.md).
+**Leaderboard portfolio alpha copy & snapshot updates (promoted to `main` 2026-12-07):** Commits `8fa2154` and `4ad9207` updated 7 live guide posts under `docs/blog/posts/` to portfolio alpha / `pp` / average pick edge copy and date-stamped 3 snapshot posts (SSRN posts unchanged). Merged `origin/main` into `development` (`ad86147`, `npm test` `8/8` & `npm run build` exit `0`) to clear duplicate-commit conflicts from PRs `#60`, `#61`, and `#67`, then promoted `development -> main` (`2026-12-07`, verified HTTP `200` at `https://finfluencers.trade/blog/`). See [leaderboard-portfolio-alpha.md](file:///Users/andreskull/finfluencer-tracker/docs/architecture/features/leaderboard-portfolio-alpha.md).
 
 **Factory `AGENTS.md` switch & directory cards (2026-11-12):** Switched to [`AGENTS.md`](file:///Users/andreskull/gor-blog/AGENTS.md) (`Agent branch: development`; `build.js` hardened so local failed builds exit non-zero instead of reusing stale `site/`). Directory updates on `development`: **In the Money with Amber Kanwar** (`in-the-money-with-amber-kanwar`, live on `main` 2026-11-02), **Market Hang** (`data-key="market-hang"` → `/show/market-hang` on `development`), **Schwab Network** (card on `development` without `data-key` until a show page exists), and **Closing Bell** (`data-key="closing-bell"` → `/show/closing-bell`, commit `3564436`).
 
