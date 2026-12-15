@@ -701,3 +701,8 @@ Synced `rattaproff` `feat/woo-sync-comparison-and-draft-indexing` (`ecbbf0b`) fr
 
 - Synced PR `#18` (`eb51670` merged to `main`, live-verified across 2 zero-error production runs on `rattaproff-robot-vm` with `ENABLE_SUPPLIER_IMAGE_REFRESH=true`: `1,101` 2x-margin products, `19,950` -> `732` Woo updates, `12 + 2 = 14` refreshed SKUs, `40,326` sheet rows) and follow-up `d6d8287` (`feat/woo-sync-comparison-and-draft-indexing`, awaiting merge & VM redeploy) fixing `get_product_image_presence` filtering of `wid`-bearing empty-`image_json` rows + primary cache backfill (`379 passed, 2 deselected`, `--cap 5` dry run `would_retry_pending=86`) from [wheel-margin-and-image-refresh.md](file:///Users/andreskull/rattaproff/docs/architecture/features/wheel-margin-and-image-refresh.md).
 - Updated `wiki/projects/rattaproff.md`, `wiki/products/rattaproff.md`, `wiki/overview.md`, and `index.md`.
+
+## [2026-12-15] sync | ai-factory
+
+- Synced `ai-factory` commits since `2026-12-04`: `5506453` (Supabase CLI v3 `--yes` rule in `rules/stacks/supabase.md`), `4544991` (`launch_agent.py` warns instead of discarding isolated report on concurrent repo edits), and `dff7ff8` (five BigQuery query-cost/batching rules in `rules/stacks/bigquery.md`, `/review` stack-rule enforcement in `skills/review/SKILL.md`, and accepted ledger entry in `docs/ledger.md`).
+- Updated `wiki/projects/ai-factory.md`, `wiki/overview.md`, and `index.md`.
