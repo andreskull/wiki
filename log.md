@@ -706,3 +706,8 @@ Synced `rattaproff` `feat/woo-sync-comparison-and-draft-indexing` (`ecbbf0b`) fr
 
 - Synced `ai-factory` commits since `2026-12-04`: `5506453` (Supabase CLI v3 `--yes` rule in `rules/stacks/supabase.md`), `4544991` (`launch_agent.py` warns instead of discarding isolated report on concurrent repo edits), and `dff7ff8` (five BigQuery query-cost/batching rules in `rules/stacks/bigquery.md`, `/review` stack-rule enforcement in `skills/review/SKILL.md`, and accepted ledger entry in `docs/ledger.md`).
 - Updated `wiki/projects/ai-factory.md`, `wiki/overview.md`, and `index.md`.
+
+## [2026-12-19] sync | gor_dagster
+
+- Synced `pick-verification` wrapup (`75a6dd82`) and post-completion cleanups (`4e171dd9`, `f80c3ff6`) from [WIKI.md](file:///Users/andreskull/gor_dagster/WIKI.md) and [pick-verification.md](file:///Users/andreskull/gor_dagster/docs/architecture/features/pick-verification.md).
+- Created `wiki/concepts/pick-verification.md`; updated `wiki/projects/gor_dagster.md`, `wiki/concepts/actionable-signal.md`, `wiki/concepts/prediction-scores.md`, `wiki/products/finfluencer-trade.md`, `wiki/overview.md`, and `index.md`.

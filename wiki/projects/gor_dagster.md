@@ -4,8 +4,8 @@ title: "gor_dagster"
 product: finfluencer-trade
 project: gor_dagster
 created: 2026-04-06
-updated: 2026-12-08
-tags: [cramer-strategy, portfolio-alpha, dagster, pipeline, bigquery, gcs, python, stt, llm, speaker-attribution, facts-extraction, supabase, prediction-scores, ml, linkedin, gemini, claude-haiku, podcast-rss, outreach, source-quote, google-ads]
+updated: 2026-12-19
+tags: [pick-verification, cramer-strategy, portfolio-alpha, dagster, pipeline, bigquery, gcs, python, stt, llm, speaker-attribution, facts-extraction, supabase, prediction-scores, ml, linkedin, gemini, claude-haiku, podcast-rss, outreach, source-quote, google-ads]
 ---
 
 # gor_dagster
@@ -177,6 +177,7 @@ Docs: [Instrument Resolution Cascade](file:///Users/andreskull/gor_dagster/docs/
 - `extraction_confidence >= 0.7`
 - `finfluencer.status = 'active'`
 - `proof_segments_speaker_status = 'resolved'`
+- **Pick verification gate (wrapped 2026-12-19):** `PickVerdict` + `PickVerificationSettings` applied identically in `ActionableSignal.sql` and `build_mat_signals_staging_sql` (`gor_dagster/utils/pick_verdict_sql.py`; `manual` overrides `checker`, cutover `2026-12-16T06:00:23.766008+00:00`, active checker `pv-gemdec2` → `pv-haiku55`). See [[concepts/pick-verification]].
 - FE config priority deduplication (highest-priority FE config per episode wins — DeepSeek `fe-dsv4fr-*` above retained grok tiers when both exist; see `ActionableSignal.sql`)
 
 `SignalPerformance` tracks each signal across standard horizons (1w, 1m, 3m, 6m, 1y). Price data ingested via EODHD API. **S&P 500 benchmark** uses SPY at **`BBG000BDTBL9`** (see SPY consolidation above). **Exit pricing (2026-06-30):** horizon-end prices use **as-of** join — latest `PriceHistory` bar on or before the calendar end date when exact-day bars are missing (avoids NULL benchmark rows on sparse trading days). **Truncated horizons** (position ends before the horizon completes) are **not** stored. A position ends on an explicit `close_long` / `close_short`, or **implicitly** when the same finfluencer issues an opposite-direction `start_*` / `hold_*` on the **same instrument** (boundary = `first_tradeable_session_date` of the flip). **Signal pruning (2026-05):** within-sequence redundant mentions are pruned in `SignalSequence`; Supabase **`mat_signal_performance`** merges un-pruned **`SignalPerformance`** with `mat_signals`, while finfluencer aggregate mats filter with **`mat_signals.is_kept`** so leaderboards reflect kept calls. **`SignalPerformance_pruned`** is the kept-only calculator table for QA. The cutover snapshot **`SignalPerformance_baseline`** is retired — Dagster does not write it; the physical BigQuery table was dropped after cutover ([feature doc](file:///Users/andreskull/gor_dagster/docs/architecture/features/signal-pruning-performance.md)). See [[concepts/signal-performance]] and [Performance Methodology](file:///Users/andreskull/gor_dagster/docs/architecture/performance-methodology.md).
@@ -187,7 +188,7 @@ Signal date uses `ContentSourceTimingConfig` per show — `pubDate` from RSS is 
 
 Docs: [ActionableSignal Schema](file:///Users/andreskull/gor_dagster/docs/schemas/actionable-signal-schema.md), [Performance Methodology](file:///Users/andreskull/gor_dagster/docs/architecture/performance-methodology.md), [Prices and Performance Invariants](file:///Users/andreskull/gor_dagster/docs/architecture/prices-and-performance-invariants.md), [Signal Date vs Publication Date](file:///Users/andreskull/gor_dagster/docs/operations/signal-date-vs-publication-date.md), [Signal Timing and Source Config](file:///Users/andreskull/gor_dagster/docs/operations/signal-timing-and-source-config.md), [Prediction Scores Architecture](file:///Users/andreskull/gor_dagster/docs/architecture/features/prediction-scores.md)
 
-**Ex-ante 6-Month Prediction Scores (`blend_w50_v1`, wrapped 2026-10-30):** Step 14c of `supabase_sync_pipeline` (`score_recent_signals` in `gor_dagster/assets/prediction_scores.py`, guarded by `check_active_scoring_model_preflight` and post-sync `pick_scores_coverage`) scores unscored directional picks (`start_long`, `hold_long`, `start_short`, `hold_short`) in `dagster_shared.pick_scores` using the active `blend_w50_v1` model for each pick's `[T_k, T_{k+1})` cutoff window (`dagster_shared.scoring_model_versions`, artifacts in `gs://gor-ml-models/prediction_scores/blend_w50_v1/`). **All historical directional picks since `2019-01-01` (~45.9k picks) are already scored strictly out-of-sample in `dagster_shared.pick_scores` and synced to Supabase `public.pick_scores`** across 9 walk-forward active cutoff models (`2019-01-01` .. `2026-10-28`). Generates `1★–5★` stars, `score_pct`, evidence-backed `"Why N stars?"` explanations (`dagster_shared.scoring_driver_evidence`, enforcing the `7 of 9` years stability rule and `"heavily traded stocks"` wording), and sample-size-gated `context_line`, then merges `dagster_sync.mat_pick_scores` to Supabase `public.pick_scores`. Monthly schedule `monthly_prediction_score_training_schedule` (`0 5 1 * *` UTC) trains new monthly candidate models (`evaluate_candidate_vs_active`) and automatically retrains/rescores drifted historical cutoffs (`retrain_drifted_cutoff_models`, threshold `>= 500` new rows and `>= 5%` growth). See [[concepts/prediction-scores]], [prediction-scores.md](file:///Users/andreskull/gor_dagster/docs/architecture/features/prediction-scores.md), and [prediction-scores-model-training.md](file:///Users/andreskull/gor_dagster/docs/runbooks/prediction-scores-model-training.md).
+**Ex-ante 6-Month Prediction Scores (`blend_w50_v1`, wrapped 2026-10-30; post-backfill refresh 2026-12-19):** Step 14c of `supabase_sync_pipeline` (`score_recent_signals` in `gor_dagster/assets/prediction_scores.py`, guarded by `check_active_scoring_model_preflight` and post-sync `pick_scores_coverage`) scores unscored directional picks (`start_long`, `hold_long`, `start_short`, `hold_short`) in `dagster_shared.pick_scores` using the active `blend_w50_v1` model for each pick's `[T_k, T_{k+1})` cutoff window (`dagster_shared.scoring_model_versions`, artifacts in `gs://gor-ml-models/prediction_scores/blend_w50_v1/`). On **2026-12-19**, `pick_verification_scoring_refresh_job` (`r2`) retrained and rescored all **13** active cutoffs (`2019-01-01` .. `2026-12-01`) on the pick-verification-cleaned history (`11` historical promoted, `2023-01-01` failed accuracy gate & reissued, latest `2026-12-01` candidate `pvr_20261219_r2_cutoff_2026-12-01` passed & promoted by owner). `evaluate_candidate_vs_active` now accepts removal-explained `train_row_count` shrink (`allow_train_row_shrink_up_to`, floor `1`), `PARSE_JSON` uses `wide_number_mode=>'round'`, and JSON serializers enforce `allow_nan=False`. Generates `1★–5★` stars, `score_pct`, evidence-backed `"Why N stars?"` explanations (`dagster_shared.scoring_driver_evidence`, enforcing the `7 of 9` years stability rule and `"heavily traded stocks"` wording), and sample-size-gated `context_line`, then merges `dagster_sync.mat_pick_scores` to Supabase `public.pick_scores`. Monthly schedule `monthly_prediction_score_training_schedule` (`0 5 1 * *` UTC) trains new monthly candidate models (`evaluate_candidate_vs_active`) and automatically retrains/rescores drifted historical cutoffs (`retrain_drifted_cutoff_models`, threshold `>= 500` new rows and `>= 5%` growth). See [[concepts/prediction-scores]], [[concepts/pick-verification]], [prediction-scores.md](file:///Users/andreskull/gor_dagster/docs/architecture/features/prediction-scores.md), and [prediction-scores-model-training.md](file:///Users/andreskull/gor_dagster/docs/runbooks/prediction-scores-model-training.md).
 
 ---
 
@@ -233,6 +234,10 @@ Production uses **three** datasets for the core pipeline. Default `bigquery_reso
 | `scoring_model_versions` | Walk-forward scoring model registry (`train_cutoff_date`, `gcs_artifact_uri`, `status IN ('candidate', 'active', 'retired')`, validation metrics, feature/quintile JSON) |
 | `pick_scores` | Immutable per-signal ex-ante prediction scores (`stars` `1–5`, `score_pct`, `raw_score`, `prob_eb`, `prob_gbt`, `explanation_text`, `context_line`, `window_end_session`) |
 | `scoring_driver_evidence` | Validated historical effect sizes and yearly sign consistency (`7 of 9` years stability rule) backing `"Why N stars?"` explanations |
+| `PickVerdict` | Append-only checker (`pv-gemdec2`/`pv-haiku55`) and `manual` pick verification verdicts, including `p_pick FLOAT64` (migrations `031`/`032`) |
+| `PickVerificationSettings` | Active pick-verification config id, fallback chain, and `cutover_at` timestamp (migration `031`) |
+| `PickVerificationRun` | Per-episode pick-verification execution metrics, `answered_by`, and `task_execution_id` (migration `031`) |
+| `PickVerificationEvent` | Append-only operational audit log for pick verification, backfills, promotions, reversals, and scoring refreshes (migration `031`) |
 
 #### Price and performance warehouse — `dagster_prices`
 
@@ -530,6 +535,8 @@ Permanent docs under `docs/architecture/features/` (post-`/wrapup`).
 
 These live in **`gor_dagster/docs/features/`** — temporary until `/wrapup`; not indexed verbatim by wiki.
 
+**Wrapped 2026-12-19:** `pick-verification/` → [pick-verification.md](file:///Users/andreskull/gor_dagster/docs/architecture/features/pick-verification.md) (append-only `PickVerdict`/`PickVerificationSettings`/`PickVerificationRun`/`PickVerificationEvent` migrations `031`/`032`, shared `pick_verdict_sql.py` across `ActionableSignal` & `mat_signals`, `pv-gemdec2` → `pv-haiku55` chain with `0.951` expected precision & `6.7%` holdout `pick` removal, hourly sensor, `/pick-verification` dashboard, full backfill `92,798/92,798` / `20,224` removals / `$36.8387`, reversal verified at `20,355` total removed / `0` orphans / `1` restored, `r2` scoring refresh `13/13` cutoffs with `pvr_20261219_r2_cutoff_2026-12-01` promoted, `52` stale `backtest_user_runs` cleared at `base_version=143`, retired `finfluencer_yearly_performance` bridge removed, `PARSE_JSON` & `allow_nan=False` hardened. [[concepts/pick-verification]]. Temp folder removed.)
+
 **Wrapped 2026-12-06:** `cramer-strategy/` → [cramer-strategy.md](file:///Users/andreskull/gor_dagster/docs/architecture/features/cramer-strategy.md) (read-only 20-slot simulator + HTML diary for Jim Cramer's 6M `5★` calls; selected **IT + Communication Services, `hold / quarterly / extended`** — `$66,961.58`, `27.18%` CAGR vs SPY `16.14%` & QQQ `20.74%`, `197/197` extensions `5★`, 48 offline unit tests; live tracking follows under `cramer-live-strategy` in `finfluencer-tracker`. Temp folder removed.)
 
 **Wrapped 2026-12-01:** `closing-bell-ingestion/` → [closing-bell-ingestion.md](file:///Users/andreskull/gor_dagster/docs/architecture/features/closing-bell-ingestion.md) (Pattern 1; 2,500/2,500 downloaded; directory links to `/show/closing-bell`. Temp folder removed in the wrap-up commit.)
@@ -616,6 +623,7 @@ These live in **`gor_dagster/docs/features/`** — temporary until `/wrapup`; no
 
 | Topic | Guide |
 |---|---|
+| Pick verification (checker, backfill, reversals, orphan check, scoring refresh) | [pick-verification.md](file:///Users/andreskull/gor_dagster/docs/architecture/features/pick-verification.md) — [[concepts/pick-verification]] |
 | Prediction scores model training, promotion & drift rescoring | [prediction-scores-model-training.md](file:///Users/andreskull/gor_dagster/docs/runbooks/prediction-scores-model-training.md) — [[concepts/prediction-scores]] |
 | BigQuery cost snapshots + checklist | [cost-snapshots README](file:///Users/andreskull/gor_dagster/docs/operations/cost-snapshots/README.md), [bigquery-cost-checklist.md](file:///Users/andreskull/gor_dagster/docs/operations/bigquery-cost-checklist.md) |
 | RSS ingestion | [RSS Ingestion Guide](file:///Users/andreskull/gor_dagster/docs/operations/rss-ingestion-guide.md) |
@@ -662,6 +670,7 @@ These live in **`gor_dagster/docs/features/`** — temporary until `/wrapup`; no
 - [[projects/gor-blog]]
 - [[concepts/under-the-radar-pickers]]
 - [[concepts/share-class-identity]]
+- [[concepts/pick-verification]]
 - [[concepts/prediction-scores]]
 - [[concepts/proof-segment-speaker-resolution]]
 - [[concepts/speaker-attribution]]

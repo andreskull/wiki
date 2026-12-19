@@ -4,7 +4,7 @@ title: "Prediction Scores (1★–5★) & Option 2 3-Tier Gating"
 product: finfluencer-trade
 project: null
 created: 2026-10-30
-updated: 2026-11-10
+updated: 2026-12-19
 tags: [prediction-scores, ml, bigquery, gcs, supabase, entitlement, spectator, trader, signals, dashboard]
 ---
 
@@ -26,6 +26,7 @@ Ex-ante **6-Month Prediction Scores (`1★–5★`)** and evidence-backed **"Why
 - **Monthly Schedule (`0 5 1 * *` UTC):** `monthly_prediction_score_training_schedule` trains a new monthly cutoff model (`auto_promote = False`), evaluates it against the prior active model (`evaluate_candidate_vs_active`: `spread_5_minus_1_pp > 0`, `monotonic_violations <= 1`, `auc >= active_auc - 0.02`), and registers it with `status = 'candidate'`.
 - **Dashboard Promotion (`/scoring-models`):** When any `status = 'candidate'` model exists, the global header shows a `⭐ Models` badge and `/scoring-models` renders a **Candidate Model Notification Banner** with one-click **🚀 Promote to Active** (`promote_model_version`) and **✕ Dismiss / Retire** (`retire_model_version`) actions.
 - **Automatic Cutoff Drift Retraining (`retrain_drifted_cutoff_models`):** When newly onboarded shows or historical backfills add completed 6M picks to a closed historical cutoff $T_k$ exceeding **both** `>= 500` new rows (`DEFAULT_CUTOFF_RETRAIN_MIN_NEW_ROWS`) and `>= 5%` growth (`DEFAULT_CUTOFF_RETRAIN_MIN_NEW_PCT`), the monthly job automatically retrains $T_k$, validates it on $[T_k, T_{k+1})$, promotes it if it passes, and rescores $[T_k, T_{k+1})$ via `rescore_cutoff_window`.
+- **Post-Backfill Scoring Refresh (`pick_verification_scoring_refresh_job`, 2026-12-19):** After the pick-verification backfill removed `20,224` non-picks, `pick_verification_scoring_refresh_job` (`batch_tag: "r2"`) retrained and rescored all **13** active cutoffs (`2019-01-01`..`2026-12-01`): `11` historical promoted, `2023-01-01` failed accuracy gate and reissued as `wf_20261023_cutoff_2023-01-01_refeat_20261219`, and latest `2026-12-01` candidate `pvr_20261219_r2_cutoff_2026-12-01` passed and was promoted by owner (retiring `2026-12-01_r2_refeat_20261219`). `evaluate_candidate_vs_active` now accepts removal-explained `train_row_count` shrink (`allow_train_row_shrink_up_to`, floor `1`) while keeping accuracy/leakage/balance checks strict, unreplaced models reissue under `<old>_refeat_<YYYYMMDD>`, `batch_tag` enables fresh same-day reruns, `PARSE_JSON` uses `wide_number_mode=>'round'`, and JSON serializers enforce `allow_nan=False`. See [[concepts/pick-verification]].
 
 ## Freshness Window (`sessions 1–10`), Picks Browser & Evidence Rules
 
@@ -54,6 +55,7 @@ Ex-ante **6-Month Prediction Scores (`1★–5★`)** and evidence-backed **"Why
 - [[products/finfluencer-trade]]
 - [[concepts/subscription-entitlement-ssot]]
 - [[concepts/signal-performance]]
+- [[concepts/pick-verification]]
 - [[concepts/actionable-signal]]
 - [[concepts/information-ratio]]
 - [[concepts/share-class-identity]]
