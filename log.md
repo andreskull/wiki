@@ -711,3 +711,8 @@ Synced `rattaproff` `feat/woo-sync-comparison-and-draft-indexing` (`ecbbf0b`) fr
 
 - Synced `pick-verification` wrapup (`75a6dd82`) and post-completion cleanups (`4e171dd9`, `f80c3ff6`) from [WIKI.md](file:///Users/andreskull/gor_dagster/WIKI.md) and [pick-verification.md](file:///Users/andreskull/gor_dagster/docs/architecture/features/pick-verification.md).
 - Created `wiki/concepts/pick-verification.md`; updated `wiki/projects/gor_dagster.md`, `wiki/concepts/actionable-signal.md`, `wiki/concepts/prediction-scores.md`, `wiki/products/finfluencer-trade.md`, `wiki/overview.md`, and `index.md`.
+
+## [2026-12-30] sync | ai-factory
+
+- Synced `ai-factory` commits since `2026-12-15`: the Claude Opus 5.6 and Sonnet 5.6 wrapup (`c207026`–`e249186`, [`claude-5-6-models.md`](file:///Users/andreskull/ai-factory/docs/architecture/features/claude-5-6-models.md)) and the Cursor review alternatives with verified-only automatic picks (`94964c4`–`5db2a3a`, 2026-12-21, from `docs/decisions.md` and `docs/user-guide.md`; that feature is not wrapped up yet).
+- Updated `wiki/projects/ai-factory.md`, `wiki/concepts/spec-driven-development.md`, `wiki/overview.md`, and `index.md`.
